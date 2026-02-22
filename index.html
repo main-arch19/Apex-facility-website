@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ApexFacility Systems — Commercial HVAC Excellence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        'sb': '#1F2531',
+        'dn': '#1A3A3A',
+        'bt': '#00A88E',
+        'sg': '#4A5F7F',
+        'ar': '#FF3333',
+        'wa': '#FFB300',
+        'og': '#33CC33',
+      },
+      fontFamily: {
+        sans: ['IBM Plex Sans', 'sans-serif'],
+        mono: ['IBM Plex Mono', 'monospace'],
+      }
+    }
+  }
+}
+</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:#1F2531;color:#fff;font-family:'IBM Plex Sans',sans-serif;}
+::-webkit-scrollbar{width:6px;}
+::-webkit-scrollbar-track{background:#1F2531;}
+::-webkit-scrollbar-thumb{background:#00A88E;border-radius:3px;}
+
+@keyframes pulse-ring{0%{box-shadow:0 0 0 0 rgba(255,51,51,0.7);}70%{box-shadow:0 0 0 30px rgba(255,51,51,0);}100%{box-shadow:0 0 0 0 rgba(255,51,51,0);}}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:0.3;}}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+@keyframes countUp{from{opacity:0;}to{opacity:1;}}
+@keyframes roiRing{0%{stroke-dashoffset:283;}100%{stroke-dashoffset:0;}}
+@keyframes shimmer{0%{background-position:-200% 0;}100%{background-position:200% 0;}}
+
+.pulse-btn{animation:pulse-ring 2s cubic-bezier(0.455,0.03,0.515,0.955) infinite;}
+.blink{animation:blink 1.2s ease-in-out infinite;}
+.fade-up{animation:fadeInUp 0.6s cubic-bezier(0.34,1.56,0.64,1) forwards;}
+
+.card{background:#1A3A3A;border:1px solid rgba(0,168,142,0.15);border-radius:12px;transition:transform 0.3s cubic-bezier(0.34,1.56,0.64,1),box-shadow 0.3s cubic-bezier(0.34,1.56,0.64,1);}
+.card:hover{transform:translateY(-4px);box-shadow:0 8px 32px rgba(0,168,142,0.18),0 2px 8px rgba(0,0,0,0.4);}
+
+.btn-teal{background:#00A88E;color:#fff;font-family:'IBM Plex Sans',sans-serif;font-weight:600;border-radius:6px;padding:12px 28px;border:none;cursor:pointer;transition:transform 0.2s cubic-bezier(0.34,1.56,0.64,1),box-shadow 0.2s ease,opacity 0.2s ease;box-shadow:0 4px 16px rgba(0,168,142,0.3);}
+.btn-teal:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,168,142,0.45);opacity:0.93;}
+.btn-teal:active{transform:translateY(0);box-shadow:0 2px 8px rgba(0,168,142,0.3);}
+.btn-teal:focus-visible{outline:2px solid #00A88E;outline-offset:3px;}
+
+.btn-red{background:#FF3333;color:#fff;font-family:'IBM Plex Sans',sans-serif;font-weight:700;border-radius:8px;border:none;cursor:pointer;transition:transform 0.2s cubic-bezier(0.34,1.56,0.64,1),box-shadow 0.2s ease;}
+.btn-red:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(255,51,51,0.5);}
+.btn-red:active{transform:translateY(1px);}
+.btn-red:focus-visible{outline:2px solid #FF3333;outline-offset:3px;}
+
+.input-field{background:rgba(255,255,255,0.05);border:1px solid rgba(74,95,127,0.5);border-radius:6px;color:#fff;font-family:'IBM Plex Sans',sans-serif;padding:10px 14px;width:100%;transition:border-color 0.2s ease,box-shadow 0.2s ease;}
+.input-field:focus{outline:none;border-color:#00A88E;box-shadow:0 0 0 3px rgba(0,168,142,0.15);}
+.input-field::placeholder{color:#4A5F7F;}
+.input-field option{background:#1F2531;color:#fff;}
+
+.select-field{background:rgba(255,255,255,0.05);border:1px solid rgba(74,95,127,0.5);border-radius:6px;color:#fff;font-family:'IBM Plex Sans',sans-serif;padding:10px 14px;width:100%;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2300A88E' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:36px;transition:border-color 0.2s ease,box-shadow 0.2s ease;}
+.select-field:focus{outline:none;border-color:#00A88E;box-shadow:0 0 0 3px rgba(0,168,142,0.15);}
+.select-field option{background:#1F2531;color:#fff;}
+
+.section-label{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:#00A88E;margin-bottom:12px;}
+.section-title{font-size:clamp(28px,4vw,48px);font-weight:700;letter-spacing:-0.03em;line-height:1.1;}
+.section-sub{color:#a0b0c0;font-size:16px;line-height:1.7;max-width:600px;}
+
+.noise-overlay{position:absolute;inset:0;opacity:0.03;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");background-size:128px 128px;pointer-events:none;}
+
+.nav-link{color:#a0b0c0;font-size:14px;font-weight:500;text-decoration:none;padding:6px 4px;transition:color 0.2s ease;position:relative;}
+.nav-link::after{content:'';position:absolute;bottom:-2px;left:0;right:0;height:2px;background:#00A88E;transform:scaleX(0);transition:transform 0.2s cubic-bezier(0.34,1.56,0.64,1);}
+.nav-link:hover{color:#fff;}
+.nav-link:hover::after{transform:scaleX(1);}
+
+.priority-critical{background:rgba(255,51,51,0.15);color:#FF3333;border:1px solid rgba(255,51,51,0.3);}
+.priority-high{background:rgba(255,179,0,0.15);color:#FFB300;border:1px solid rgba(255,179,0,0.3);}
+.priority-medium{background:rgba(0,168,142,0.15);color:#00A88E;border:1px solid rgba(0,168,142,0.3);}
+.priority-low{background:rgba(74,95,127,0.15);color:#4A5F7F;border:1px solid rgba(74,95,127,0.3);}
+
+.status-enroute{color:#FFB300;}
+.status-onsite{color:#33CC33;}
+.status-dispatched{color:#00A88E;}
+.status-completed{color:#4A5F7F;}
+
+.recharts-wrapper{font-family:'IBM Plex Sans',sans-serif !important;}
+.recharts-text{fill:#a0b0c0 !important;font-family:'IBM Plex Mono',monospace !important;font-size:11px !important;}
+.recharts-cartesian-axis-tick-value{fill:#a0b0c0 !important;}
+
+.drag-zone{border:2px dashed rgba(74,95,127,0.5);border-radius:8px;padding:32px;text-align:center;transition:border-color 0.2s ease,background 0.2s ease;cursor:pointer;}
+.drag-zone:hover,.drag-zone.drag-over{border-color:#00A88E;background:rgba(0,168,142,0.05);}
+
+.range-slider{-webkit-appearance:none;appearance:none;height:4px;border-radius:2px;background:rgba(74,95,127,0.4);outline:none;width:100%;}
+.range-slider::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:18px;height:18px;border-radius:50%;background:#00A88E;cursor:pointer;box-shadow:0 0 8px rgba(0,168,142,0.4);transition:transform 0.2s cubic-bezier(0.34,1.56,0.64,1);}
+.range-slider::-webkit-slider-thumb:hover{transform:scale(1.2);}
+
+.metric-num{font-family:'IBM Plex Mono',monospace;color:#00A88E;font-size:clamp(32px,5vw,56px);font-weight:600;line-height:1;}
+</style>
+<script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<script src="https://unpkg.com/prop-types@15/prop-types.min.js"></script>
+<script src="https://unpkg.com/recharts@2/umd/Recharts.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="text/babel">
+const { useState, useEffect, useRef, useCallback } = React;
+const {
+  BarChart, Bar, LineChart, Line, AreaChart, Area,
+  XAxis, YAxis, CartesianGrid, Tooltip, Legend,
+  ResponsiveContainer, Cell, ReferenceLine
+} = Recharts;
+
+// ── Logo ────────────────────────────────────────────────────────────────────
+function Logo({ size = 32 }) {
+  return (
+    <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+      <svg width={size} height={size} viewBox="0 0 40 40" fill="none">
+        <polygon points="20,2 38,36 2,36" fill="#00A88E" opacity="0.9"/>
+        <polygon points="20,10 32,32 8,32" fill="#1F2531"/>
+        <polygon points="20,16 28,30 12,30" fill="#00A88E" opacity="0.5"/>
+        <text x="20" y="28" textAnchor="middle" fill="#fff" fontSize="11" fontWeight="700" fontFamily="IBM Plex Sans">A</text>
+      </svg>
+      <div style={{ lineHeight: 1 }}>
+        <div style={{ fontWeight: 700, fontSize: 16, letterSpacing: '-0.02em', color: '#fff' }}>ApexFacility</div>
+        <div style={{ fontFamily: 'IBM Plex Mono', fontSize: 9, letterSpacing: '0.18em', color: '#00A88E', textTransform: 'uppercase' }}>Systems</div>
+      </div>
+    </div>
+  );
+}
+
+// ── Nav ─────────────────────────────────────────────────────────────────────
+function Nav() {
+  const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
+  useEffect(() => {
+    const fn = () => setScrolled(window.scrollY > 40);
+    window.addEventListener('scroll', fn);
+    return () => window.removeEventListener('scroll', fn);
+  }, []);
+  const links = [
+    { label: 'Services', href: '#services' },
+    { label: 'Portfolio Manager', href: '#portfolio' },
+    { label: 'ROI Calculator', href: '#roi' },
+    { label: 'Case Studies', href: '#cases' },
+    { label: 'Emergency', href: '#emergency' },
+    { label: 'Contact', href: '#contact' },
+  ];
+  return (
+    <nav style={{
+      position: 'fixed', top: 0, left: 0, right: 0, zIndex: 100,
+      background: scrolled ? 'rgba(31,37,49,0.97)' : 'transparent',
+      backdropFilter: scrolled ? 'blur(16px)' : 'none',
+      borderBottom: scrolled ? '1px solid rgba(0,168,142,0.12)' : 'none',
+      transition: 'background 0.3s ease, border-color 0.3s ease',
+      padding: '0 clamp(16px,5vw,80px)',
+    }}>
+      <div style={{ maxWidth: 1280, margin: '0 auto', display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: 68 }}>
+        <a href="#" style={{ textDecoration: 'none' }}><Logo /></a>
+        <div className="hidden md:flex" style={{ display: 'flex', gap: 28, alignItems: 'center' }}>
+          {links.map(l => <a key={l.href} className="nav-link" href={l.href}>{l.label}</a>)}
+          <a href="#contact" className="btn-teal" style={{ padding: '9px 20px', fontSize: 13, borderRadius: 6, textDecoration: 'none', display:'inline-block' }}>Request Service</a>
+        </div>
+        <button onClick={() => setOpen(!open)} style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 8, display: 'none' }} className="md:hidden nav-burger">
+          <div style={{ width: 22, height: 2, background: open ? '#00A88E' : '#fff', marginBottom: 5, transition: 'background 0.2s ease' }}/>
+          <div style={{ width: 22, height: 2, background: open ? '#00A88E' : '#fff', marginBottom: 5, transition: 'background 0.2s ease' }}/>
+          <div style={{ width: 22, height: 2, background: open ? '#00A88E' : '#fff', transition: 'background 0.2s ease' }}/>
+        </button>
+      </div>
+      {open && (
+        <div style={{ background: 'rgba(26,58,58,0.98)', borderTop: '1px solid rgba(0,168,142,0.15)', padding: '20px clamp(16px,5vw,80px)' }}>
+          {links.map(l => (
+            <a key={l.href} href={l.href} onClick={() => setOpen(false)} style={{ display: 'block', color: '#a0b0c0', textDecoration: 'none', padding: '10px 0', fontSize: 15, borderBottom: '1px solid rgba(74,95,127,0.2)' }}>{l.label}</a>
+          ))}
+          <a href="#contact" className="btn-teal" style={{ display: 'inline-block', marginTop: 16, textDecoration: 'none', fontSize: 14 }}>Request Service</a>
+        </div>
+      )}
+    </nav>
+  );
+}
+
+// ── Hero ─────────────────────────────────────────────────────────────────────
+function Hero() {
+  return (
+    <section style={{
+      minHeight: '100vh', position: 'relative', display: 'flex', alignItems: 'center',
+      background: '#0F1520',
+      overflow: 'hidden',
+    }}>
+      <div style={{
+        position: 'absolute', inset: 0,
+        backgroundImage: 'url(https://placehold.co/1920x1080/0d1f1f/1a3a3a?text=Commercial+HVAC+Rooftop+Systems)',
+        backgroundSize: 'cover', backgroundPosition: 'center',
+        opacity: 0.35,
+      }}/>
+      <div style={{
+        position: 'absolute', inset: 0,
+        background: 'radial-gradient(ellipse 80% 60% at 20% 50%, rgba(0,168,142,0.12) 0%, transparent 60%), radial-gradient(ellipse 60% 80% at 80% 30%, rgba(26,58,58,0.8) 0%, transparent 70%), linear-gradient(180deg, rgba(15,21,32,0.3) 0%, rgba(15,21,32,0.85) 100%)',
+      }}/>
+      {/* Technical grid overlay */}
+      <div style={{
+        position: 'absolute', inset: 0, opacity: 0.07,
+        backgroundImage: 'linear-gradient(rgba(0,168,142,0.6) 1px, transparent 1px), linear-gradient(90deg, rgba(0,168,142,0.6) 1px, transparent 1px)',
+        backgroundSize: '80px 80px',
+        maskImage: 'radial-gradient(ellipse 70% 70% at 70% 40%, black 20%, transparent 80%)',
+        WebkitMaskImage: 'radial-gradient(ellipse 70% 70% at 70% 40%, black 20%, transparent 80%)',
+      }}/>
+      {/* Scan-line accent */}
+      <div style={{
+        position: 'absolute', top: '30%', right: '8%', width: 280, height: 1,
+        background: 'linear-gradient(90deg, transparent, #00A88E, transparent)', opacity: 0.4,
+      }}/>
+      <div style={{
+        position: 'absolute', top: '45%', right: '12%', width: 160, height: 1,
+        background: 'linear-gradient(90deg, transparent, #00A88E, transparent)', opacity: 0.25,
+      }}/>
+      <div className="noise-overlay"/>
+      <div style={{ position: 'relative', zIndex: 1, maxWidth: 1280, margin: '0 auto', padding: '120px clamp(16px,5vw,80px) 80px', width: '100%' }}>
+        <div style={{ maxWidth: 760 }}>
+          <div className="section-label fade-up" style={{ animationDelay: '0.1s' }}>Commercial HVAC Excellence</div>
+          <h1 className="fade-up" style={{
+            fontSize: 'clamp(40px,6.5vw,82px)', fontWeight: 700, letterSpacing: '-0.04em',
+            lineHeight: 1.0, marginBottom: 24, animationDelay: '0.15s',
+          }}>
+            Keeping Your Facilities<br/>
+            <span style={{ color: '#00A88E' }}>Running. 24/7/365.</span>
+          </h1>
+          <p className="section-sub fade-up" style={{ fontSize: 'clamp(15px,1.8vw,19px)', marginBottom: 40, animationDelay: '0.25s' }}>
+            Enterprise HVAC management for commercial portfolios. Proactive maintenance protocols, real-time dispatch, and predictive analytics — engineered for property managers who can't afford downtime.
+          </p>
+          <div className="fade-up" style={{ display: 'flex', flexWrap: 'wrap', gap: 14, marginBottom: 56, animationDelay: '0.35s' }}>
+            <a href="#portfolio" className="btn-teal" style={{ fontSize: 15, padding: '14px 32px', textDecoration: 'none', display: 'inline-block' }}>
+              Schedule Portfolio Assessment
+            </a>
+            <a href="#emergency" className="btn-red pulse-btn" style={{ fontSize: 15, padding: '14px 32px', textDecoration: 'none', display: 'inline-block' }}>
+              ⚡ 24/7 Emergency Dispatch
+            </a>
+          </div>
+          <div className="fade-up" style={{ display: 'flex', flexWrap: 'wrap', gap: 12, animationDelay: '0.45s' }}>
+            {['NATE Certified', 'EPA 608 Licensed', 'ASHRAE Member', 'Bonded & Insured', '24/7 Response'].map(b => (
+              <span key={b} style={{
+                padding: '6px 14px', borderRadius: 4, fontSize: 12, fontFamily: 'IBM Plex Mono', fontWeight: 600, letterSpacing: '0.06em',
+                background: 'rgba(0,168,142,0.1)', border: '1px solid rgba(0,168,142,0.3)', color: '#00A88E',
+              }}>{b}</span>
+            ))}
+          </div>
+        </div>
+      </div>
+      <div style={{
+        position: 'absolute', bottom: 0, left: 0, right: 0,
+        background: 'linear-gradient(180deg, transparent, #1F2531)',
+        height: 120,
+      }}/>
+    </section>
+  );
+}
+
+// ── Services ─────────────────────────────────────────────────────────────────
+function ServicesStrip() {
+  const services = [
+    {
+      icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#00A88E" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07M8.46 8.46a5 5 0 0 0 0 7.07"/></svg>,
+      title: 'Preventative Maintenance', desc: 'Scheduled inspection and servicing programs tailored to your system age, type, and load profile. Reduce failure rates by up to 73%.'
+    },
+    {
+      icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#00A88E" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>,
+      title: 'Emergency Response', desc: 'Guaranteed <4hr commercial response, <2hr critical infrastructure. Dedicated dispatch team operational every hour of every day.'
+    },
+    {
+      icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#00A88E" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>,
+      title: 'Energy Optimization', desc: 'Controls calibration, refrigerant efficiency analysis, and load balancing strategies that deliver an average 18% reduction in HVAC energy spend.'
+    },
+    {
+      icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#00A88E" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>,
+      title: 'System Commissioning', desc: 'Full lifecycle commissioning for new installations and retrofits — ensuring code compliance, peak efficiency, and validated performance documentation.'
+    },
+  ];
+  return (
+    <section id="services" style={{ padding: 'clamp(60px,8vw,120px) clamp(16px,5vw,80px)', background: '#1F2531' }}>
+      <div style={{ maxWidth: 1280, margin: '0 auto' }}>
+        <div style={{ textAlign: 'center', marginBottom: 56 }}>
+          <div className="section-label">What We Do</div>
+          <h2 className="section-title">Commercial-Grade Service.<br/>No Residential Shortcuts.</h2>
+        </div>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 24 }}>
+          {services.map((s, i) => (
+            <div key={i} className="card" style={{ padding: 32 }}>
+              <div style={{ marginBottom: 20, width: 52, height: 52, borderRadius: 10, background: 'rgba(0,168,142,0.12)', display: 'flex', alignItems: 'center', justifyContent: 'center', border: '1px solid rgba(0,168,142,0.2)' }}>{s.icon}</div>
+              <h3 style={{ fontSize: 17, fontWeight: 700, marginBottom: 10, color: '#fff' }}>{s.title}</h3>
+              <p style={{ color: '#8090a8', fontSize: 14, lineHeight: 1.7 }}>{s.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ── Portfolio Manager ─────────────────────────────────────────────────────────
+const SYSTEM_TYPES = ['Chiller', 'Rooftop RTU', 'VRF System', 'Split System', 'Boiler', 'AHU/MAU', 'Mixed'];
+const TASKS_BY_TYPE = {
+  'Chiller': ['Chiller tube inspection', 'Condenser coil cleaning', 'Refrigerant charge verification', 'Oil analysis', 'Controls calibration'],
+  'Rooftop RTU': ['Filter replacement', 'Coil cleaning (evap/cond)', 'Belt & bearing inspection', 'Drain pan treatment', 'Controls verification'],
+  'VRF System': ['Refrigerant leak check', 'Compressor performance test', 'Indoor unit filter service', 'Outdoor unit fin cleaning', 'Controls diagnostics'],
+  'Split System': ['Filter replacement', 'Coil inspection & cleaning', 'Refrigerant check', 'Capacitor & contactor test', 'Drain line flush'],
+  'Boiler': ['Combustion analysis', 'Heat exchanger inspection', 'Burner cleaning & tuning', 'Safety valve test', 'Water treatment check'],
+  'AHU/MAU': ['Filter bank replacement', 'Coil cleaning', 'Belt & bearing service', 'Damper actuator calibration', 'Drain pan & trap service'],
+  'Mixed': ['Filter replacement', 'Coil cleaning', 'Controls calibration', 'Refrigerant verification', 'General mechanical inspection'],
+};
+
+function generateSchedule(buildings) {
+  const SYS_MULT = { 'Chiller': 1.4, 'Rooftop RTU': 1.0, 'VRF System': 1.2, 'Split System': 0.8, 'Boiler': 1.3, 'AHU/MAU': 1.1, 'Mixed': 1.0 };
+  const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  return buildings.map(b => {
+    const sqft = parseInt(b.sqft) || 10000;
+    const age = parseInt(b.age) || 5;
+    const sysType = b.system || 'Rooftop RTU';
+    const base = sqft < 10000 ? 4 : sqft < 50000 ? 6 : 12;
+    const ageMult = age > 15 ? 1.3 : age > 8 ? 1.1 : 1.0;
+    const visits = Math.max(4, Math.ceil(base * (SYS_MULT[sysType] || 1.0) * ageMult));
+    const costPerVisit = sqft > 50000 ? 520 : sqft > 20000 ? 380 : 260;
+    const annualCost = visits * costPerVisit;
+    const tasks = TASKS_BY_TYPE[sysType] || TASKS_BY_TYPE['Mixed'];
+    const schedule = MONTHS.map((m, i) => {
+      const isVisit = Math.round((i / 11) * (visits - 1)) !== Math.round(((i - 1) / 11) * (visits - 1)) || i === 0 || i === 11;
+      const visitMonths = [];
+      for (let v = 0; v < visits; v++) visitMonths.push(Math.round(v * (11 / (visits - 1))));
+      const hasVisit = visitMonths.includes(i);
+      return { month: m, visit: hasVisit, task: hasVisit ? tasks[Math.floor(Math.random() * tasks.length)] : null };
+    });
+    return { ...b, visits, annualCost, schedule };
+  });
+}
+
+function PortfolioManager() {
+  const [buildings, setBuildings] = useState([
+    { id: 1, address: '1200 Commerce Blvd, Suite Tower', sqft: '85000', system: 'Chiller', age: '12' },
+    { id: 2, address: '450 Industrial Parkway', sqft: '28000', system: 'Rooftop RTU', age: '7' },
+  ]);
+  const [result, setResult] = useState(null);
+  const [loading, setLoading] = useState(false);
+  const nextId = useRef(3);
+
+  const addBuilding = () => {
+    setBuildings(b => [...b, { id: nextId.current++, address: '', sqft: '', system: 'Rooftop RTU', age: '' }]);
+  };
+  const removeBuilding = id => setBuildings(b => b.filter(x => x.id !== id));
+  const updateBuilding = (id, field, val) => setBuildings(b => b.map(x => x.id === id ? { ...x, [field]: val } : x));
+
+  const generate = () => {
+    setLoading(true);
+    setTimeout(() => {
+      setResult(generateSchedule(buildings.filter(b => b.address)));
+      setLoading(false);
+    }, 900);
+  };
+
+  const downloadPDF = () => {
+    if (!result) return;
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
+    const totalCost = result.reduce((s, b) => s + b.annualCost, 0);
+    const totalSqft = result.reduce((s, b) => s + (parseInt(b.sqft) || 0), 0);
+    // Cover
+    doc.setFillColor(31, 37, 49);
+    doc.rect(0, 0, 297, 210, 'F');
+    doc.setFillColor(0, 168, 142);
+    doc.rect(0, 0, 8, 210, 'F');
+    doc.setTextColor(0, 168, 142);
+    doc.setFontSize(11);
+    doc.setFont('helvetica', 'bold');
+    doc.text('APEXFACILITY SYSTEMS', 20, 30);
+    doc.setTextColor(255, 255, 255);
+    doc.setFontSize(28);
+    doc.text('Facility Portfolio', 20, 55);
+    doc.text('Maintenance Report', 20, 68);
+    doc.setFontSize(11);
+    doc.setTextColor(160, 176, 192);
+    doc.setFont('helvetica', 'normal');
+    doc.text(`Generated: ${new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}`, 20, 82);
+    doc.setFontSize(13);
+    doc.setTextColor(0, 168, 142);
+    doc.text(`${result.length} Buildings  |  ${totalSqft.toLocaleString()} sq ft  |  $${totalCost.toLocaleString()} Est. Annual`, 20, 96);
+    // Per-building pages
+    const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    result.forEach((b, i) => {
+      doc.addPage();
+      doc.setFillColor(31, 37, 49);
+      doc.rect(0, 0, 297, 210, 'F');
+      doc.setFillColor(0, 168, 142);
+      doc.rect(0, 0, 8, 210, 'F');
+      doc.setTextColor(0, 168, 142);
+      doc.setFontSize(9);
+      doc.setFont('helvetica', 'bold');
+      doc.text(`BUILDING ${i + 1} OF ${result.length}`, 20, 16);
+      doc.setTextColor(255, 255, 255);
+      doc.setFontSize(16);
+      doc.text(b.address || 'Unnamed Building', 20, 28);
+      doc.setFontSize(10);
+      doc.setTextColor(160, 176, 192);
+      doc.setFont('helvetica', 'normal');
+      doc.text(`System: ${b.system}  |  ${parseInt(b.sqft).toLocaleString()} sq ft  |  Age: ${b.age} yrs  |  ${b.visits} visits/yr  |  Est. Annual: $${b.annualCost.toLocaleString()}`, 20, 37);
+      // Month grid
+      doc.setFontSize(8);
+      const startX = 20;
+      const startY = 50;
+      const colW = 21;
+      MONTHS.forEach((m, mi) => {
+        const x = startX + mi * colW;
+        doc.setFillColor(26, 58, 58);
+        doc.roundedRect(x, startY, colW - 2, 28, 2, 2, 'F');
+        doc.setTextColor(0, 168, 142);
+        doc.setFont('helvetica', 'bold');
+        doc.text(m, x + (colW - 2) / 2, startY + 8, { align: 'center' });
+        if (b.schedule[mi].visit) {
+          doc.setFillColor(0, 168, 142);
+          doc.circle(x + (colW - 2) / 2, startY + 17, 3, 'F');
+          doc.setTextColor(255, 255, 255);
+          doc.setFont('helvetica', 'normal');
+          doc.setFontSize(6);
+          const task = b.schedule[mi].task || '';
+          const words = task.split(' ');
+          doc.text(words.slice(0, 2).join(' '), x + (colW - 2) / 2, startY + 24, { align: 'center' });
+        } else {
+          doc.setFillColor(74, 95, 127);
+          doc.setFillColor(74, 95, 127, 0.3);
+          doc.setDrawColor(74, 95, 127);
+          doc.circle(x + (colW - 2) / 2, startY + 17, 3, 'S');
+        }
+      });
+    });
+    doc.save('ApexFacility-Portfolio-Report.pdf');
+  };
+
+  const totalCost = result ? result.reduce((s, b) => s + b.annualCost, 0) : 0;
+  const totalSqft = result ? result.reduce((s, b) => s + (parseInt(b.sqft) || 0), 0) : 0;
+  const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+  return (
+    <section id="portfolio" style={{ padding: 'clamp(60px,8vw,120px) clamp(16px,5vw,80px)', background: '#171d29', position: 'relative' }}>
+      <div className="noise-overlay"/>
+      <div style={{ maxWidth: 1280, margin: '0 auto', position: 'relative' }}>
+        <div style={{ marginBottom: 48 }}>
+          <div className="section-label">Portfolio Intelligence</div>
+          <h2 className="section-title" style={{ marginBottom: 16 }}>Facility Portfolio Manager</h2>
+          <p className="section-sub">Input your portfolio of commercial properties. Our algorithm generates a tailored preventative maintenance schedule and cost projection — downloadable as a professional PDF.</p>
+        </div>
+
+        {/* Building Inputs */}
+        <div className="card" style={{ padding: 32, marginBottom: 24 }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 24 }}>
+            <h3 style={{ fontSize: 16, fontWeight: 700 }}>Portfolio Buildings</h3>
+            <button className="btn-teal" onClick={addBuilding} style={{ fontSize: 13, padding: '8px 18px' }}>+ Add Building</button>
+          </div>
+          {/* Column headers */}
+          <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr 1.2fr 0.6fr 36px', gap: 10, marginBottom: 8, paddingBottom: 10, borderBottom: '1px solid rgba(74,95,127,0.2)' }}>
+            {['ADDRESS', 'SQ FT', 'SYSTEM TYPE', 'AGE (YRS)', ''].map(h => (
+              <div key={h} style={{ fontSize: 10, color: '#4A5F7F', fontFamily: 'IBM Plex Mono', letterSpacing: '0.12em', fontWeight: 600 }}>{h}</div>
+            ))}
+          </div>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+            {buildings.map((b, i) => (
+              <div key={b.id} style={{ display: 'grid', gridTemplateColumns: '2fr 1fr 1.2fr 0.6fr 36px', gap: 10, alignItems: 'center' }}>
+                <input className="input-field" placeholder="123 Commerce Blvd" value={b.address}
+                  onChange={e => updateBuilding(b.id, 'address', e.target.value)}/>
+                <input className="input-field" placeholder="50000" type="number" value={b.sqft}
+                  onChange={e => updateBuilding(b.id, 'sqft', e.target.value)}/>
+                <select className="select-field" value={b.system}
+                  onChange={e => updateBuilding(b.id, 'system', e.target.value)}>
+                  {SYSTEM_TYPES.map(s => <option key={s}>{s}</option>)}
+                </select>
+                <input className="input-field" placeholder="8" type="number" value={b.age}
+                  onChange={e => updateBuilding(b.id, 'age', e.target.value)}/>
+                <button onClick={() => removeBuilding(b.id)} style={{ background: 'rgba(255,51,51,0.1)', border: '1px solid rgba(255,51,51,0.25)', color: '#FF3333', borderRadius: 6, width: 36, height: 36, cursor: 'pointer', fontSize: 16, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>×</button>
+              </div>
+            ))}
+          </div>
+          <div style={{ marginTop: 24, display: 'flex', gap: 12 }}>
+            <button className="btn-teal" onClick={generate} disabled={loading} style={{ fontSize: 14, padding: '12px 28px', opacity: loading ? 0.7 : 1 }}>
+              {loading ? '⏳ Generating Schedule…' : '🔄 Generate Maintenance Schedule'}
+            </button>
+          </div>
+        </div>
+
+        {/* Results */}
+        {result && (
+          <div className="fade-up">
+            {/* Summary Cards */}
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 16, marginBottom: 28 }}>
+              {[
+                { label: 'Total Buildings', val: result.length, mono: false },
+                { label: 'Total Sq Footage', val: totalSqft.toLocaleString(), mono: true },
+                { label: 'Estimated Annual Cost', val: '$' + totalCost.toLocaleString(), mono: true, highlight: true },
+                { label: 'Total Annual Visits', val: result.reduce((s, b) => s + b.visits, 0), mono: false },
+              ].map((m, i) => (
+                <div key={i} className="card" style={{ padding: 20, borderColor: m.highlight ? 'rgba(0,168,142,0.4)' : undefined }}>
+                  <div style={{ fontSize: 11, color: '#4A5F7F', fontFamily: 'IBM Plex Mono', letterSpacing: '0.1em', marginBottom: 8, textTransform: 'uppercase' }}>{m.label}</div>
+                  <div style={{ fontSize: 26, fontWeight: 700, fontFamily: m.mono ? 'IBM Plex Mono' : 'IBM Plex Sans', color: m.highlight ? '#00A88E' : '#fff' }}>{m.val}</div>
+                </div>
+              ))}
+            </div>
+
+            {/* Per-building schedule */}
+            {result.map((b, bi) => (
+              <div key={bi} className="card" style={{ marginBottom: 16, overflow: 'hidden' }}>
+                <div style={{ padding: '16px 24px', borderBottom: '1px solid rgba(74,95,127,0.2)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
+                  <div>
+                    <div style={{ fontWeight: 600, fontSize: 15 }}>{b.address || 'Building ' + (bi + 1)}</div>
+                    <div style={{ fontFamily: 'IBM Plex Mono', fontSize: 11, color: '#4A5F7F', marginTop: 3 }}>
+                      {b.system} · {parseInt(b.sqft).toLocaleString()} sq ft · {b.age} yrs · {b.visits} visits/yr
+                    </div>
+                  </div>
+                  <div style={{ fontFamily: 'IBM Plex Mono', fontSize: 18, color: '#00A88E', fontWeight: 600 }}>${b.annualCost.toLocaleString()}/yr</div>
+                </div>
+                <div style={{ overflowX: 'auto', padding: '16px 24px' }}>
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(12, 1fr)', gap: 8, minWidth: 600 }}>
+                    {MONTHS.map((m, mi) => (
+                      <div key={m} style={{
+                        background: b.schedule[mi].visit ? 'rgba(0,168,142,0.12)' : 'rgba(255,255,255,0.03)',
+                        border: b.schedule[mi].visit ? '1px solid rgba(0,168,142,0.35)' : '1px solid rgba(74,95,127,0.15)',
+                        borderRadius: 8, padding: '10px 6px', textAlign: 'center',
+                      }}>
+                        <div style={{ fontSize: 10, color: '#4A5F7F', fontFamily: 'IBM Plex Mono', marginBottom: 6 }}>{m}</div>
+                        {b.schedule[mi].visit
+                          ? <><div style={{ fontSize: 18 }}>✓</div><div style={{ fontSize: 8, color: '#00A88E', marginTop: 4, lineHeight: 1.3 }}>{b.schedule[mi].task}</div></>
+                          : <div style={{ fontSize: 18, opacity: 0.15 }}>–</div>
+                        }
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            ))}
+
+            <div style={{ textAlign: 'center', marginTop: 24 }}>
+              <button className="btn-teal" onClick={downloadPDF} style={{ fontSize: 15, padding: '14px 36px' }}>
+                ⬇ Download PDF Portfolio Report
+              </button>
+            </div>
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}
+
+// ── ROI Calculator ────────────────────────────────────────────────────────────
+function AnimatedNumber({ target, prefix = '', suffix = '' }) {
+  const [val, setVal] = useState(0);
+  useEffect(() => {
+    let start = 0;
+    const step = target / 40;
+    const t = setInterval(() => {
+      start += step;
+      if (start >= target) { setVal(target); clearInterval(t); }
+      else setVal(Math.round(start));
+    }, 30);
+    return () => clearInterval(t);
+  }, [target]);
+  return <span>{prefix}{Math.round(val).toLocaleString()}{suffix}</span>;
+}
+
+function ROICalculator() {
+  const [inputs, setInputs] = useState({
+    buildings: 3, sqft: 45000, emergency: 85000, reactive: 60000, energy: 12000, age: 10,
+  });
+  const set = (k, v) => setInputs(p => ({ ...p, [k]: v }));
+
+  const emergency_red = Math.round(inputs.emergency * 0.73);
+  const maint_save = Math.round(inputs.reactive * 0.35);
+  const energy_save = Math.round(inputs.energy * 12 * 0.18);
+  const contract = Math.round(inputs.sqft * inputs.buildings * 0.42);
+  const net = emergency_red + maint_save + energy_save - contract;
+  const roi = contract > 0 ? Math.round((net / contract) * 100) : 0;
+
+  const barData = [
+    { name: 'Emergency\nRepairs', reactive: inputs.emergency, planned: Math.round(inputs.emergency * 0.27) },
+    { name: 'Maintenance\nCosts', reactive: inputs.reactive, planned: Math.round(inputs.reactive * 0.65) },
+    { name: 'Energy\nBill/yr', reactive: inputs.energy * 12, planned: Math.round(inputs.energy * 12 * 0.82) },
+  ];
+
+  const lineData = Array.from({ length: 5 }, (_, i) => ({
+    year: `Year ${i + 1}`,
+    savings: Math.round((net * (i + 1)) * (1 + i * 0.05)),
+  }));
+
+  const inputFields = [
+    { label: 'Number of Buildings', key: 'buildings', min: 1, max: 50, step: 1, fmt: v => v },
+    { label: 'Avg Sq Ft per Building', key: 'sqft', min: 5000, max: 500000, step: 5000, fmt: v => v.toLocaleString() + ' sf' },
+    { label: 'Annual Emergency Repairs ($)', key: 'emergency', min: 0, max: 500000, step: 5000, fmt: v => '$' + v.toLocaleString() },
+    { label: 'Reactive Maintenance Spend ($)', key: 'reactive', min: 0, max: 300000, step: 5000, fmt: v => '$' + v.toLocaleString() },
+    { label: 'Monthly Energy Bill ($)', key: 'energy', min: 1000, max: 100000, step: 500, fmt: v => '$' + v.toLocaleString() },
+    { label: 'Average System Age (yrs)', key: 'age', min: 1, max: 30, step: 1, fmt: v => v + ' yrs' },
+  ];
+
+  return (
+    <section id="roi" style={{ padding: 'clamp(60px,8vw,120px) clamp(16px,5vw,80px)', background: '#1F2531' }}>
+      <div style={{ maxWidth: 1280, margin: '0 auto' }}>
+        <div style={{ textAlign: 'center', marginBottom: 56 }}>
+          <div className="section-label">Financial Intelligence</div>
+          <h2 className="section-title" style={{ marginBottom: 16 }}>ROI Calculator</h2>
+          <p className="section-sub" style={{ margin: '0 auto' }}>Quantify the true cost of reactive-only HVAC service versus a planned maintenance contract. Real numbers, zero guesswork.</p>
+        </div>
+
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1.6fr', gap: 28, alignItems: 'start' }}>
+          {/* Inputs */}
+          <div className="card" style={{ padding: 28 }}>
+            <h3 style={{ fontSize: 15, fontWeight: 700, marginBottom: 24, color: '#00A88E' }}>Your Current Situation</h3>
+            {inputFields.map(f => (
+              <div key={f.key} style={{ marginBottom: 20 }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 8 }}>
+                  <label style={{ fontSize: 12, color: '#8090a8', fontFamily: 'IBM Plex Mono', letterSpacing: '0.05em' }}>{f.label}</label>
+                  <span style={{ fontSize: 13, fontFamily: 'IBM Plex Mono', color: '#00A88E', fontWeight: 600 }}>{f.fmt(inputs[f.key])}</span>
+                </div>
+                <input type="range" className="range-slider"
+                  min={f.min} max={f.max} step={f.step} value={inputs[f.key]}
+                  onChange={e => set(f.key, parseInt(e.target.value))}/>
+              </div>
+            ))}
+          </div>
+
+          {/* Results */}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
+            {/* Metric strip */}
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 14 }}>
+              {[
+                { label: 'Annual Savings', val: net, prefix: '$', color: '#00A88E' },
+                { label: 'Contract Cost', val: contract, prefix: '$', color: '#4A5F7F' },
+                { label: 'ROI', val: roi, suffix: '%', color: roi > 100 ? '#33CC33' : '#00A88E' },
+              ].map((m, i) => (
+                <div key={i} className="card" style={{ padding: 18, textAlign: 'center' }}>
+                  <div style={{ fontSize: 10, color: '#4A5F7F', fontFamily: 'IBM Plex Mono', letterSpacing: '0.12em', marginBottom: 6, textTransform: 'uppercase' }}>{m.label}</div>
+                  <div style={{ fontSize: 24, fontWeight: 700, fontFamily: 'IBM Plex Mono', color: m.color }}>
+                    <AnimatedNumber target={Math.max(0, m.val)} prefix={m.prefix || ''} suffix={m.suffix || ''}/>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Bar chart */}
+            <div className="card" style={{ padding: '20px 24px' }}>
+              <div style={{ fontSize: 12, color: '#4A5F7F', fontFamily: 'IBM Plex Mono', marginBottom: 4, letterSpacing: '0.08em' }}>COST COMPARISON — REACTIVE VS. PLANNED</div>
+              <ResponsiveContainer width="100%" height={200}>
+                <BarChart data={barData} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
+                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(74,95,127,0.2)"/>
+                  <XAxis dataKey="name" tick={{ fill: '#8090a8', fontSize: 10, fontFamily: 'IBM Plex Mono' }} axisLine={false} tickLine={false}/>
+                  <YAxis tick={{ fill: '#8090a8', fontSize: 10, fontFamily: 'IBM Plex Mono' }} axisLine={false} tickLine={false} tickFormatter={v => '$' + (v/1000).toFixed(0) + 'k'}/>
+                  <Tooltip contentStyle={{ background: '#1A3A3A', border: '1px solid #00A88E', borderRadius: 8, fontFamily: 'IBM Plex Mono', fontSize: 11 }} formatter={v => '$' + v.toLocaleString()}/>
+                  <Legend wrapperStyle={{ fontSize: 11, fontFamily: 'IBM Plex Mono', color: '#8090a8' }}/>
+                  <Bar dataKey="reactive" name="Reactive Only" fill="#4A5F7F" radius={[4,4,0,0]}/>
+                  <Bar dataKey="planned" name="With ApexFacility" fill="#00A88E" radius={[4,4,0,0]}/>
+                </BarChart>
+              </ResponsiveContainer>
+            </div>
+
+            {/* Line chart */}
+            <div className="card" style={{ padding: '20px 24px' }}>
+              <div style={{ fontSize: 12, color: '#4A5F7F', fontFamily: 'IBM Plex Mono', marginBottom: 4, letterSpacing: '0.08em' }}>5-YEAR CUMULATIVE SAVINGS PROJECTION</div>
+              <ResponsiveContainer width="100%" height={160}>
+                <AreaChart data={lineData} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
+                  <defs>
+                    <linearGradient id="savingsGrad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="5%" stopColor="#00A88E" stopOpacity={0.25}/>
+                      <stop offset="95%" stopColor="#00A88E" stopOpacity={0.02}/>
+                    </linearGradient>
+                  </defs>
+                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(74,95,127,0.2)"/>
+                  <XAxis dataKey="year" tick={{ fill: '#8090a8', fontSize: 10, fontFamily: 'IBM Plex Mono' }} axisLine={false} tickLine={false}/>
+                  <YAxis tick={{ fill: '#8090a8', fontSize: 10, fontFamily: 'IBM Plex Mono' }} axisLine={false} tickLine={false} tickFormatter={v => '$' + (v/1000).toFixed(0) + 'k'}/>
+                  <Tooltip contentStyle={{ background: '#1A3A3A', border: '1px solid #00A88E', borderRadius: 8, fontFamily: 'IBM Plex Mono', fontSize: 11 }} formatter={v => '$' + v.toLocaleString()}/>
+                  <Area type="monotone" dataKey="savings" name="Cumulative Savings" stroke="#00A88E" strokeWidth={2.5} fill="url(#savingsGrad)"/>
+                </AreaChart>
+              </ResponsiveContainer>
+            </div>
+
+            <a href="#contact" className="btn-teal" style={{ textAlign: 'center', textDecoration: 'none', fontSize: 14, padding: '14px 28px', display: 'block' }}>
+              Request a Custom Financial Analysis →
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ── Emergency Dispatch ────────────────────────────────────────────────────────
+const INITIAL_JOBS = [
+  { id: 'AFS-2847', address: '1200 Commerce Blvd', type: 'Chiller', priority: 'CRITICAL', status: 'En Route', eta: '18 min' },
+  { id: 'AFS-2846', address: '450 Industrial Pkwy', type: 'RTU Array', priority: 'HIGH', status: 'On-Site', eta: 'Active' },
+  { id: 'AFS-2845', address: '875 Corporate Drive', type: 'VRF System', priority: 'MEDIUM', status: 'Dispatched', eta: '43 min' },
+  { id: 'AFS-2844', address: '220 Logistics Hub', type: 'Boiler', priority: 'HIGH', status: 'Completed', eta: '✓' },
+  { id: 'AFS-2843', address: '3400 Office Centre', type: 'Split System', priority: 'MEDIUM', status: 'Scheduled', eta: '1.5 hr' },
+];
+const STATUS_CYCLE = ['Dispatched', 'En Route', 'On-Site', 'Completed'];
+
+function EmergencyDispatch() {
+  const [jobs, setJobs] = useState(INITIAL_JOBS);
+  const [tick, setTick] = useState(0);
+
+  useEffect(() => {
+    const t = setInterval(() => {
+      setTick(n => n + 1);
+      setJobs(prev => prev.map(j => {
+        if (j.status === 'Completed') return j;
+        if (Math.random() < 0.25) {
+          const idx = STATUS_CYCLE.indexOf(j.status);
+          const next = STATUS_CYCLE[Math.min(idx + 1, STATUS_CYCLE.length - 1)];
+          const newEta = next === 'On-Site' ? 'Active' : next === 'Completed' ? '✓' : Math.floor(Math.random() * 50 + 10) + ' min';
+          return { ...j, status: next, eta: newEta };
+        }
+        if (j.eta.includes('min')) {
+          const mins = parseInt(j.eta) - Math.floor(Math.random() * 3 + 1);
+          return { ...j, eta: Math.max(1, mins) + ' min' };
+        }
+        return j;
+      }));
+    }, 8000);
+    return () => clearInterval(t);
+  }, []);
+
+  const priorityClass = p => ({ 'CRITICAL': 'priority-critical', 'HIGH': 'priority-high', 'MEDIUM': 'priority-medium', 'LOW': 'priority-low' }[p] || 'priority-low');
+  const statusClass = s => ({ 'En Route': 'status-enroute', 'On-Site': 'status-onsite', 'Dispatched': 'status-dispatched', 'Completed': 'status-completed' }[s] || 'status-dispatched');
+
+  return (
+    <section id="emergency" style={{
+      padding: 'clamp(60px,8vw,120px) clamp(16px,5vw,80px)',
+      background: 'radial-gradient(ellipse 100% 70% at 50% 0%, rgba(255,51,51,0.08) 0%, transparent 60%), #171d29',
+      position: 'relative',
+    }}>
+      <div style={{ maxWidth: 1280, margin: '0 auto' }}>
+        <div style={{ textAlign: 'center', marginBottom: 48 }}>
+          <div className="section-label" style={{ color: '#FF3333' }}>Always Operational</div>
+          <h2 className="section-title" style={{ marginBottom: 16 }}>Emergency Dispatch</h2>
+          <p className="section-sub" style={{ margin: '0 auto' }}>When critical systems fail, every minute matters. Our commercial dispatch team operates 24 hours a day, 365 days a year.</p>
+        </div>
+
+        {/* Big button */}
+        <div style={{ textAlign: 'center', marginBottom: 56 }}>
+          <button className="btn-red pulse-btn" style={{ fontSize: 'clamp(16px,2.5vw,22px)', padding: 'clamp(18px,2.5vw,26px) clamp(32px,5vw,64px)', letterSpacing: '0.03em', borderRadius: 10 }}>
+            ⚡ CALL 24/7 EMERGENCY DISPATCH<br/>
+            <span style={{ fontFamily: 'IBM Plex Mono', fontSize: '0.85em', opacity: 0.9 }}>(555) 247-0000</span>
+          </button>
+          <div style={{ display: 'flex', justifyContent: 'center', gap: 32, marginTop: 28, flexWrap: 'wrap' }}>
+            {[
+              { val: '<4 hr', label: 'Commercial Response' },
+              { val: '<2 hr', label: 'Critical Infrastructure' },
+              { val: '<1 hr', label: 'Active Contract Clients' },
+            ].map(g => (
+              <div key={g.label} style={{ textAlign: 'center' }}>
+                <div style={{ fontFamily: 'IBM Plex Mono', fontSize: 'clamp(22px,3vw,32px)', color: '#FF3333', fontWeight: 600 }}>{g.val}</div>
+                <div style={{ fontSize: 12, color: '#8090a8', marginTop: 4 }}>{g.label}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Job Queue */}
+        <div className="card" style={{ overflow: 'hidden' }}>
+          <div style={{ padding: '16px 24px', borderBottom: '1px solid rgba(74,95,127,0.2)', display: 'flex', alignItems: 'center', gap: 12, background: 'rgba(0,0,0,0.2)' }}>
+            <div className="blink" style={{ width: 10, height: 10, borderRadius: '50%', background: '#33CC33', flexShrink: 0 }}/>
+            <span style={{ fontFamily: 'IBM Plex Mono', fontSize: 12, letterSpacing: '0.15em', color: '#33CC33', fontWeight: 600 }}>ACTIVE DISPATCH BOARD — LIVE</span>
+            <span style={{ marginLeft: 'auto', fontFamily: 'IBM Plex Mono', fontSize: 10, color: '#4A5F7F' }}>Updated {tick}s ago · Auto-refreshes every 8s</span>
+          </div>
+          <div style={{ overflowX: 'auto' }}>
+            <table style={{ width: '100%', borderCollapse: 'collapse', minWidth: 620 }}>
+              <thead>
+                <tr style={{ borderBottom: '1px solid rgba(74,95,127,0.2)' }}>
+                  {['JOB #', 'ADDRESS', 'SYSTEM', 'PRIORITY', 'STATUS', 'ETA'].map(h => (
+                    <th key={h} style={{ padding: '12px 16px', textAlign: 'left', fontSize: 10, fontFamily: 'IBM Plex Mono', color: '#4A5F7F', letterSpacing: '0.12em', fontWeight: 600 }}>{h}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {jobs.map((j, i) => (
+                  <tr key={j.id} style={{ borderBottom: '1px solid rgba(74,95,127,0.1)', background: i % 2 === 0 ? 'rgba(0,0,0,0.1)' : 'transparent', transition: 'background 0.3s ease' }}>
+                    <td style={{ padding: '14px 16px', fontFamily: 'IBM Plex Mono', fontSize: 12, color: '#00A88E' }}>{j.id}</td>
+                    <td style={{ padding: '14px 16px', fontSize: 13, color: '#e0e8f0' }}>{j.address}</td>
+                    <td style={{ padding: '14px 16px', fontSize: 12, color: '#8090a8', fontFamily: 'IBM Plex Mono' }}>{j.type}</td>
+                    <td style={{ padding: '14px 16px' }}>
+                      <span className={priorityClass(j.priority)} style={{ fontSize: 10, padding: '3px 8px', borderRadius: 4, fontFamily: 'IBM Plex Mono', fontWeight: 600, letterSpacing: '0.08em' }}>{j.priority}</span>
+                    </td>
+                    <td style={{ padding: '14px 16px', fontSize: 13, fontWeight: 600 }} className={statusClass(j.status)}>{j.status}</td>
+                    <td style={{ padding: '14px 16px', fontFamily: 'IBM Plex Mono', fontSize: 13, color: j.eta === '✓' ? '#33CC33' : '#FFB300' }}>{j.eta}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ── Case Studies ──────────────────────────────────────────────────────────────
+function CaseStudies() {
+  const downtimeData = [
+    { month: 'M1', before: 28, after: null }, { month: 'M2', before: 31, after: null },
+    { month: 'M3', before: 24, after: null }, { month: 'M4', before: 36, after: null },
+    { month: 'M5', before: 29, after: null }, { month: 'M6', before: 22, after: 9 },
+    { month: 'M7', before: 33, after: 8 }, { month: 'M8', before: 27, after: 6 },
+    { month: 'M9', before: 30, after: 7 }, { month: 'M10', before: 35, after: 5 },
+    { month: 'M11', before: 26, after: 9 }, { month: 'M12', before: 32, after: 4 },
+    { month: 'M13', before: null, after: 6 }, { month: 'M14', before: null, after: 3 },
+    { month: 'M15', before: null, after: 7 }, { month: 'M16', before: null, after: 4 },
+    { month: 'M17', before: null, after: 5 }, { month: 'M18', before: null, after: 3 },
+  ];
+  const repairData = Array.from({ length: 24 }, (_, i) => ({
+    month: `M${i + 1}`,
+    cost: i < 6 ? Math.round(22000 + Math.random() * 8000) : Math.round(22000 - (i - 5) * 800 + Math.random() * 3000),
+  }));
+  const energyData = Array.from({ length: 12 }, (_, i) => ({
+    month: ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][i],
+    before: Math.round(480000 + Math.sin(i * 0.5) * 60000 + Math.random() * 20000),
+    after: Math.round(395000 + Math.sin(i * 0.5) * 50000 + Math.random() * 15000),
+  }));
+
+  const cases = [
+    {
+      client: 'Corporate Office Park',
+      desc: 'Downtown, 8 Buildings — 420,000 sq ft',
+      headline: '73%',
+      headlineSub: 'reduction in HVAC downtime over 18 months',
+      outcomes: ['Downtime reduced from avg 29hr/mo to 7hr/mo', 'Eliminated 4 emergency compressor replacements', '$148,000 in avoided emergency repair costs'],
+      chart: (
+        <ResponsiveContainer width="100%" height={180}>
+          <BarChart data={downtimeData} margin={{ top: 4, right: 4, left: -20, bottom: 0 }}>
+            <CartesianGrid strokeDasharray="3 3" stroke="rgba(74,95,127,0.15)"/>
+            <XAxis dataKey="month" tick={{ fill: '#4A5F7F', fontSize: 8, fontFamily: 'IBM Plex Mono' }} axisLine={false} tickLine={false} interval={2}/>
+            <YAxis tick={{ fill: '#4A5F7F', fontSize: 9, fontFamily: 'IBM Plex Mono' }} axisLine={false} tickLine={false}/>
+            <Tooltip contentStyle={{ background: '#1A3A3A', border: '1px solid #00A88E', borderRadius: 6, fontFamily: 'IBM Plex Mono', fontSize: 10 }} formatter={v => v + ' hrs'}/>
+            <Bar dataKey="before" name="Before (hrs)" fill="#4A5F7F" radius={[2,2,0,0]}/>
+            <Bar dataKey="after" name="After (hrs)" fill="#00A88E" radius={[2,2,0,0]}/>
+          </BarChart>
+        </ResponsiveContainer>
+      ),
+    },
+    {
+      client: 'Regional Hospital Network',
+      desc: '3 Medical Facilities — 285,000 sq ft',
+      headline: '$284K',
+      headlineSub: 'in emergency repair costs eliminated annually',
+      outcomes: ['24-month sustained cost reduction trend', 'Zero HVAC-related patient area disruptions', 'Predictive replacement of 3 aging chillers'],
+      chart: (
+        <ResponsiveContainer width="100%" height={180}>
+          <LineChart data={repairData} margin={{ top: 4, right: 4, left: -20, bottom: 0 }}>
+            <CartesianGrid strokeDasharray="3 3" stroke="rgba(74,95,127,0.15)"/>
+            <XAxis dataKey="month" tick={{ fill: '#4A5F7F', fontSize: 8, fontFamily: 'IBM Plex Mono' }} axisLine={false} tickLine={false} interval={3}/>
+            <YAxis tick={{ fill: '#4A5F7F', fontSize: 9, fontFamily: 'IBM Plex Mono' }} axisLine={false} tickLine={false} tickFormatter={v => '$' + (v/1000).toFixed(0) + 'k'}/>
+            <Tooltip contentStyle={{ background: '#1A3A3A', border: '1px solid #00A88E', borderRadius: 6, fontFamily: 'IBM Plex Mono', fontSize: 10 }} formatter={v => '$' + v.toLocaleString()}/>
+            <ReferenceLine x="M6" stroke="#00A88E" strokeDasharray="4 2" label={{ value: 'Contract Start', fill: '#00A88E', fontSize: 8 }}/>
+            <Line type="monotone" dataKey="cost" name="Monthly Repair Cost" stroke="#FF3333" strokeWidth={2} dot={false}/>
+          </LineChart>
+        </ResponsiveContainer>
+      ),
+    },
+    {
+      client: 'Logistics Distribution Hub',
+      desc: 'Single Facility — 1.2M sq ft',
+      headline: '18%',
+      headlineSub: 'energy reduction = $192,000 annual savings',
+      outcomes: ['Controls calibration across 48 RTU zones', 'Refrigerant optimization reduced runtime 22%', 'Energy Star certification achieved in Year 2'],
+      chart: (
+        <ResponsiveContainer width="100%" height={180}>
+          <AreaChart data={energyData} margin={{ top: 4, right: 4, left: -20, bottom: 0 }}>
+            <defs>
+              <linearGradient id="beforeGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="5%" stopColor="#4A5F7F" stopOpacity={0.4}/>
+                <stop offset="95%" stopColor="#4A5F7F" stopOpacity={0.05}/>
+              </linearGradient>
+              <linearGradient id="afterGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="5%" stopColor="#00A88E" stopOpacity={0.4}/>
+                <stop offset="95%" stopColor="#00A88E" stopOpacity={0.05}/>
+              </linearGradient>
+            </defs>
+            <CartesianGrid strokeDasharray="3 3" stroke="rgba(74,95,127,0.15)"/>
+            <XAxis dataKey="month" tick={{ fill: '#4A5F7F', fontSize: 8, fontFamily: 'IBM Plex Mono' }} axisLine={false} tickLine={false}/>
+            <YAxis tick={{ fill: '#4A5F7F', fontSize: 9, fontFamily: 'IBM Plex Mono' }} axisLine={false} tickLine={false} tickFormatter={v => (v/1000).toFixed(0) + 'k'}/>
+            <Tooltip contentStyle={{ background: '#1A3A3A', border: '1px solid #00A88E', borderRadius: 6, fontFamily: 'IBM Plex Mono', fontSize: 10 }} formatter={v => v.toLocaleString() + ' kWh'}/>
+            <Area type="monotone" dataKey="before" name="Before (kWh)" stroke="#4A5F7F" fill="url(#beforeGrad)" strokeWidth={1.5}/>
+            <Area type="monotone" dataKey="after" name="After (kWh)" stroke="#00A88E" fill="url(#afterGrad)" strokeWidth={2}/>
+          </AreaChart>
+        </ResponsiveContainer>
+      ),
+    },
+  ];
+
+  return (
+    <section id="cases" style={{ padding: 'clamp(60px,8vw,120px) clamp(16px,5vw,80px)', background: '#171d29' }}>
+      <div style={{ maxWidth: 1280, margin: '0 auto' }}>
+        <div style={{ textAlign: 'center', marginBottom: 56 }}>
+          <div className="section-label">Proven Results</div>
+          <h2 className="section-title" style={{ marginBottom: 16 }}>Case Studies</h2>
+          <p className="section-sub" style={{ margin: '0 auto' }}>Real outcomes from real commercial portfolios. Every metric is audited and client-verified.</p>
+        </div>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: 24 }}>
+          {cases.map((c, i) => (
+            <div key={i} className="card" style={{ padding: 28, display: 'flex', flexDirection: 'column', gap: 20 }}>
+              <div>
+                <span style={{ fontSize: 10, padding: '3px 10px', borderRadius: 3, background: 'rgba(0,168,142,0.12)', border: '1px solid rgba(0,168,142,0.25)', color: '#00A88E', fontFamily: 'IBM Plex Mono', letterSpacing: '0.1em', textTransform: 'uppercase' }}>{c.client}</span>
+                <div style={{ fontSize: 12, color: '#4A5F7F', marginTop: 8, fontFamily: 'IBM Plex Mono' }}>{c.desc}</div>
+              </div>
+              <div>
+                <div style={{ fontFamily: 'IBM Plex Mono', fontSize: 'clamp(36px,5vw,52px)', color: '#00A88E', fontWeight: 600, lineHeight: 1 }}>{c.headline}</div>
+                <div style={{ fontSize: 13, color: '#8090a8', marginTop: 6, lineHeight: 1.5 }}>{c.headlineSub}</div>
+              </div>
+              {c.chart}
+              <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 8 }}>
+                {c.outcomes.map((o, oi) => (
+                  <li key={oi} style={{ display: 'flex', gap: 10, fontSize: 13, color: '#a0b0c0', lineHeight: 1.5 }}>
+                    <span style={{ color: '#00A88E', flexShrink: 0, marginTop: 1 }}>▸</span>
+                    {o}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ── Trust Stats ───────────────────────────────────────────────────────────────
+function TrustStats() {
+  const stats = [
+    { val: '2,400+', label: 'Commercial Buildings Serviced' },
+    { val: '99.2%', label: 'Contract Renewal Rate' },
+    { val: '18 min', label: 'Avg Emergency Response' },
+    { val: '47', label: 'States with Coverage' },
+  ];
+  return (
+    <section style={{ padding: 'clamp(48px,6vw,80px) clamp(16px,5vw,80px)', background: '#1A3A3A', borderTop: '1px solid rgba(0,168,142,0.15)', borderBottom: '1px solid rgba(0,168,142,0.15)' }}>
+      <div style={{ maxWidth: 1280, margin: '0 auto', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 32, textAlign: 'center' }}>
+        {stats.map((s, i) => (
+          <div key={i}>
+            <div className="metric-num">{s.val}</div>
+            <div style={{ fontSize: 13, color: '#8090a8', marginTop: 8, lineHeight: 1.4 }}>{s.label}</div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+// ── RFP Form ──────────────────────────────────────────────────────────────────
+function RFPForm() {
+  const [drag, setDrag] = useState(false);
+  const [files, setFiles] = useState([]);
+  const [submitted, setSubmitted] = useState(false);
+  const [form, setForm] = useState({ company: '', contact: '', email: '', phone: '', buildings: '', sqft: '', timeline: '', scope: '', nda: false });
+  const [systems, setSystems] = useState([]);
+  const fileRef = useRef(null);
+
+  const systemOpts = ['Chiller Plant', 'Rooftop RTU', 'VRF System', 'Split Systems', 'Boiler/Hydronic', 'AHU/MAU', 'Building Automation', 'Refrigeration'];
+  const toggleSystem = s => setSystems(p => p.includes(s) ? p.filter(x => x !== s) : [...p, s]);
+
+  const handleDrop = e => {
+    e.preventDefault(); setDrag(false);
+    setFiles(p => [...p, ...Array.from(e.dataTransfer.files)]);
+  };
+  const handleFileChange = e => setFiles(p => [...p, ...Array.from(e.target.files)]);
+
+  const handleSubmit = e => {
+    e.preventDefault();
+    setSubmitted(true);
+  };
+
+  if (submitted) return (
+    <section id="contact" style={{ padding: 'clamp(60px,8vw,120px) clamp(16px,5vw,80px)', background: '#1F2531' }}>
+      <div style={{ maxWidth: 600, margin: '0 auto', textAlign: 'center' }}>
+        <div style={{ width: 64, height: 64, borderRadius: '50%', background: 'rgba(51,204,51,0.15)', border: '2px solid #33CC33', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 28, margin: '0 auto 24px' }}>✓</div>
+        <h2 style={{ fontSize: 28, fontWeight: 700, marginBottom: 12 }}>RFP Received</h2>
+        <p style={{ color: '#8090a8', fontSize: 15, lineHeight: 1.7 }}>Your request for proposal has been submitted securely. A senior account manager will contact you within 1 business day with a tailored assessment.</p>
+      </div>
+    </section>
+  );
+
+  return (
+    <section id="contact" style={{ padding: 'clamp(60px,8vw,120px) clamp(16px,5vw,80px)', background: '#1F2531' }}>
+      <div style={{ maxWidth: 1280, margin: '0 auto' }}>
+        <div style={{ marginBottom: 56 }}>
+          <div className="section-label">Secure RFP Submission</div>
+          <h2 className="section-title" style={{ marginBottom: 16 }}>Request for Proposal</h2>
+          <p className="section-sub">Submit your portfolio specs for a comprehensive assessment. All submissions are encrypted and handled under strict confidentiality.</p>
+        </div>
+        <div style={{ display: 'grid', gridTemplateColumns: '1.6fr 1fr', gap: 40, alignItems: 'start' }}>
+          <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
+              {[
+                { label: 'Company Name', key: 'company', placeholder: 'Acme Property Group' },
+                { label: 'Contact Name', key: 'contact', placeholder: 'Jane Smith' },
+                { label: 'Email Address', key: 'email', placeholder: 'jane@company.com', type: 'email' },
+                { label: 'Phone Number', key: 'phone', placeholder: '(555) 000-0000', type: 'tel' },
+                { label: 'Number of Buildings', key: 'buildings', placeholder: '12', type: 'number' },
+                { label: 'Total Portfolio Sq Ft', key: 'sqft', placeholder: '500,000', type: 'text' },
+              ].map(f => (
+                <div key={f.key}>
+                  <label style={{ fontSize: 11, color: '#4A5F7F', fontFamily: 'IBM Plex Mono', letterSpacing: '0.1em', display: 'block', marginBottom: 6 }}>{f.label.toUpperCase()}</label>
+                  <input className="input-field" type={f.type || 'text'} placeholder={f.placeholder} value={form[f.key]}
+                    onChange={e => setForm(p => ({ ...p, [f.key]: e.target.value }))} required={['company','contact','email'].includes(f.key)}/>
+                </div>
+              ))}
+            </div>
+
+            <div>
+              <label style={{ fontSize: 11, color: '#4A5F7F', fontFamily: 'IBM Plex Mono', letterSpacing: '0.1em', display: 'block', marginBottom: 10 }}>SYSTEM TYPES IN PORTFOLIO</label>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+                {systemOpts.map(s => (
+                  <button key={s} type="button" onClick={() => toggleSystem(s)} style={{
+                    padding: '7px 14px', borderRadius: 5, fontSize: 12, cursor: 'pointer', fontFamily: 'IBM Plex Sans', fontWeight: 500,
+                    background: systems.includes(s) ? 'rgba(0,168,142,0.2)' : 'rgba(255,255,255,0.04)',
+                    border: systems.includes(s) ? '1px solid #00A88E' : '1px solid rgba(74,95,127,0.35)',
+                    color: systems.includes(s) ? '#00A88E' : '#8090a8',
+                    transition: 'background 0.2s ease, border-color 0.2s ease, color 0.2s ease',
+                  }}>{s}</button>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <label style={{ fontSize: 11, color: '#4A5F7F', fontFamily: 'IBM Plex Mono', letterSpacing: '0.1em', display: 'block', marginBottom: 6 }}>PROJECT TIMELINE</label>
+              <select className="select-field" value={form.timeline} onChange={e => setForm(p => ({ ...p, timeline: e.target.value }))}>
+                <option value="">Select timeline…</option>
+                <option>Immediate (within 30 days)</option>
+                <option>Short-term (1–3 months)</option>
+                <option>Mid-term (3–6 months)</option>
+                <option>Planning phase (6–12 months)</option>
+                <option>Annual contract renewal</option>
+              </select>
+            </div>
+
+            <div>
+              <label style={{ fontSize: 11, color: '#4A5F7F', fontFamily: 'IBM Plex Mono', letterSpacing: '0.1em', display: 'block', marginBottom: 6 }}>PROJECT SCOPE & REQUIREMENTS</label>
+              <textarea className="input-field" rows={4} placeholder="Describe your current HVAC situation, pain points, and what you're looking to achieve…"
+                value={form.scope} onChange={e => setForm(p => ({ ...p, scope: e.target.value }))}
+                style={{ resize: 'vertical' }}/>
+            </div>
+
+            {/* Dropzone */}
+            <div>
+              <label style={{ fontSize: 11, color: '#4A5F7F', fontFamily: 'IBM Plex Mono', letterSpacing: '0.1em', display: 'block', marginBottom: 6 }}>UPLOAD BUILDING SPECS / FLOOR PLANS</label>
+              <div className={'drag-zone' + (drag ? ' drag-over' : '')}
+                onDragOver={e => { e.preventDefault(); setDrag(true); }}
+                onDragLeave={() => setDrag(false)}
+                onDrop={handleDrop}
+                onClick={() => fileRef.current.click()}>
+                <input ref={fileRef} type="file" multiple accept=".pdf,.dwg,.doc,.docx,.xlsx,.zip" style={{ display: 'none' }} onChange={handleFileChange}/>
+                <div style={{ color: '#00A88E', fontSize: 28, marginBottom: 8 }}>⬆</div>
+                <div style={{ fontSize: 13, color: '#8090a8' }}>Drag & drop or <span style={{ color: '#00A88E' }}>browse files</span></div>
+                <div style={{ fontSize: 11, color: '#4A5F7F', marginTop: 4, fontFamily: 'IBM Plex Mono' }}>PDF · DWG · DOC · XLSX · ZIP accepted</div>
+                {files.length > 0 && (
+                  <div style={{ marginTop: 12, display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+                    {files.map((f, i) => (
+                      <span key={i} style={{ fontSize: 11, padding: '3px 10px', borderRadius: 4, background: 'rgba(0,168,142,0.12)', border: '1px solid rgba(0,168,142,0.25)', color: '#00A88E', fontFamily: 'IBM Plex Mono' }}>{f.name}</span>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </div>
+
+            <label style={{ display: 'flex', gap: 12, alignItems: 'flex-start', cursor: 'pointer' }}>
+              <input type="checkbox" checked={form.nda} onChange={e => setForm(p => ({ ...p, nda: e.target.checked }))}
+                style={{ marginTop: 3, accentColor: '#00A88E', width: 15, height: 15, flexShrink: 0 }}/>
+              <span style={{ fontSize: 13, color: '#8090a8', lineHeight: 1.5 }}>I require a mutual non-disclosure agreement before sharing facility specifications and proprietary building data.</span>
+            </label>
+
+            <button type="submit" className="btn-teal" style={{ fontSize: 15, padding: '15px 32px', width: '100%' }}>
+              Submit Request for Proposal →
+            </button>
+          </form>
+
+          {/* Right panel */}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
+            <div className="card" style={{ padding: 28 }}>
+              <h3 style={{ fontSize: 15, fontWeight: 700, marginBottom: 20 }}>Direct Contact</h3>
+              {[
+                { icon: '📞', label: 'Main Office', val: '(555) 842-0100' },
+                { icon: '⚡', label: '24/7 Emergency', val: '(555) 247-0000' },
+                { icon: '✉', label: 'Enterprise Sales', val: 'enterprise@apexfacility.com' },
+                { icon: '📍', label: 'Headquarters', val: '4800 Apex Industrial Dr, Suite 900' },
+              ].map(c => (
+                <div key={c.label} style={{ display: 'flex', gap: 14, marginBottom: 18, alignItems: 'flex-start' }}>
+                  <span style={{ fontSize: 18, flexShrink: 0, marginTop: 1 }}>{c.icon}</span>
+                  <div>
+                    <div style={{ fontSize: 10, color: '#4A5F7F', fontFamily: 'IBM Plex Mono', letterSpacing: '0.1em', marginBottom: 2 }}>{c.label}</div>
+                    <div style={{ fontSize: 13, color: '#e0e8f0' }}>{c.val}</div>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div className="card" style={{ padding: 28 }}>
+              <h3 style={{ fontSize: 14, fontWeight: 600, marginBottom: 16, color: '#8090a8' }}>Certifications & Credentials</h3>
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
+                {['NATE Certified', 'ASHRAE Member', 'EPA 608', 'OSHA 10', 'LEED AP', 'BPI Certified'].map(c => (
+                  <div key={c} style={{ padding: '8px 12px', borderRadius: 6, background: 'rgba(0,168,142,0.07)', border: '1px solid rgba(0,168,142,0.18)', fontSize: 11, color: '#00A88E', fontFamily: 'IBM Plex Mono', textAlign: 'center', letterSpacing: '0.05em' }}>{c}</div>
+                ))}
+              </div>
+            </div>
+
+            <div className="card" style={{ padding: 28, background: 'rgba(255,51,51,0.06)', borderColor: 'rgba(255,51,51,0.2)' }}>
+              <div style={{ fontSize: 12, color: '#FF3333', fontFamily: 'IBM Plex Mono', letterSpacing: '0.12em', marginBottom: 12 }}>CRITICAL SYSTEM DOWN?</div>
+              <p style={{ fontSize: 13, color: '#8090a8', lineHeight: 1.6, marginBottom: 16 }}>Don't submit an RFP. Call our emergency dispatch line immediately.</p>
+              <a href="tel:5552470000" className="btn-red" style={{ display: 'block', textAlign: 'center', fontSize: 14, padding: '12px', textDecoration: 'none' }}>⚡ (555) 247-0000</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ── Footer ────────────────────────────────────────────────────────────────────
+function Footer() {
+  const cols = [
+    { heading: 'Services', links: ['Preventative Maintenance', 'Emergency Response', 'Energy Optimization', 'System Commissioning', 'Building Automation', 'Refrigeration'] },
+    { heading: 'Industries', links: ['Office & Corporate', 'Healthcare & Medical', 'Logistics & Distribution', 'Retail & Hospitality', 'Data Centers', 'Government & Institutional'] },
+    { heading: 'Resources', links: ['Portfolio Manager', 'ROI Calculator', 'Case Studies', 'Technical Blog', 'Maintenance Guides', 'HVAC Glossary'] },
+    { heading: 'Company', links: ['About ApexFacility', 'Leadership Team', 'Careers', 'Partner Program', 'Press Room', 'Certifications'] },
+  ];
+  return (
+    <footer style={{ background: '#0f1520', borderTop: '1px solid rgba(0,168,142,0.12)', padding: 'clamp(48px,6vw,80px) clamp(16px,5vw,80px) 32px' }}>
+      <div style={{ maxWidth: 1280, margin: '0 auto' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: '1.4fr repeat(4, 1fr)', gap: 40, marginBottom: 48 }}>
+          <div>
+            <Logo size={36}/>
+            <p style={{ fontSize: 13, color: '#4A5F7F', lineHeight: 1.7, marginTop: 16, maxWidth: 220 }}>Commercial HVAC management for portfolios that demand uptime.</p>
+            <div style={{ display: 'flex', gap: 14, marginTop: 20 }}>
+              {['in', 'tw', 'fb'].map(s => (
+                <div key={s} style={{ width: 32, height: 32, borderRadius: 6, background: 'rgba(74,95,127,0.2)', border: '1px solid rgba(74,95,127,0.3)', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', fontSize: 11, color: '#4A5F7F', fontFamily: 'IBM Plex Mono', transition: 'border-color 0.2s ease, color 0.2s ease' }}
+                  onMouseEnter={e => { e.currentTarget.style.borderColor = '#00A88E'; e.currentTarget.style.color = '#00A88E'; }}
+                  onMouseLeave={e => { e.currentTarget.style.borderColor = 'rgba(74,95,127,0.3)'; e.currentTarget.style.color = '#4A5F7F'; }}>
+                  {s.toUpperCase()}
+                </div>
+              ))}
+            </div>
+          </div>
+          {cols.map(col => (
+            <div key={col.heading}>
+              <div style={{ fontSize: 11, color: '#00A88E', fontFamily: 'IBM Plex Mono', letterSpacing: '0.15em', marginBottom: 16, textTransform: 'uppercase' }}>{col.heading}</div>
+              {col.links.map(l => (
+                <div key={l} style={{ fontSize: 13, color: '#4A5F7F', marginBottom: 9, cursor: 'pointer', transition: 'color 0.2s ease' }}
+                  onMouseEnter={e => e.currentTarget.style.color = '#a0b0c0'}
+                  onMouseLeave={e => e.currentTarget.style.color = '#4A5F7F'}>
+                  {l}
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>
+        <div style={{ borderTop: '1px solid rgba(74,95,127,0.2)', paddingTop: 24, display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 16 }}>
+          <div style={{ fontSize: 12, color: '#4A5F7F', fontFamily: 'IBM Plex Mono' }}>© 2026 ApexFacility Systems, Inc. All rights reserved.</div>
+          <div style={{ display: 'flex', gap: 16 }}>
+            {['NATE', 'ASHRAE', 'EPA 608', 'OSHA 10'].map(cert => (
+              <span key={cert} style={{ fontSize: 10, padding: '3px 8px', borderRadius: 3, background: 'rgba(0,168,142,0.08)', border: '1px solid rgba(0,168,142,0.2)', color: '#00A88E', fontFamily: 'IBM Plex Mono', letterSpacing: '0.1em' }}>{cert}</span>
+            ))}
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+}
+
+// ── App ───────────────────────────────────────────────────────────────────────
+function App() {
+  return (
+    <>
+      <Nav/>
+      <Hero/>
+      <ServicesStrip/>
+      <PortfolioManager/>
+      <ROICalculator/>
+      <EmergencyDispatch/>
+      <CaseStudies/>
+      <TrustStats/>
+      <RFPForm/>
+      <Footer/>
+    </>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+</body>
+</html>
